@@ -201,3 +201,15 @@ A maintainer usually responds within a few days. Labels:
 ## License and conduct
 
 By contributing you agree that your work is released under the MIT License and that you follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Dashboard browser smoke test
+
+The optional browser smoke test starts the local dashboard and loads it in Chromium with Playwright. It does not contact external services. To run it locally:
+
+```bash
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+python -m unittest discover -s tests/browser -v
+```
+
+CI runs the same check in the `browser-smoke` job.
